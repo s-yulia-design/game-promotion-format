@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Какой формат продвижения вам подходит?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface-hover: #222633;
+      --border: #2a2f3e;
+      --text: #e8eaf0;
+      --text-muted: #8b92a8;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --accent-glow: rgba(108, 92, 231, 0.25);
+      --success: #00cec9;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 10%, rgba(108, 92, 231, 0.12), transparent),
+        radial-gradient(ellipse 50% 40% at 80% 90%, rgba(0, 206, 201, 0.08), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      background: var(--accent-glow);
+      border: 1px solid rgba(108, 92, 231, 0.3);
+      border-radius: 100px;
+      padding: 4px 14px;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      font-size: clamp(22px, 5vw, 28px);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* ── Progress ── */
+    .progress-wrap {
+      margin-bottom: 28px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .progress-meta span:last-child {
+      font-weight: 600;
+      color: var(--accent-light);
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      border-radius: 100px;
+      width: 0%;
+      transition: width var(--transition);
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ── Screens ── */
+    .screen { display: none; }
+    .screen.active {
+      display: block;
+      animation: fadeUp 0.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Welcome ── */
+    .welcome-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--accent-glow);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin: 0 auto 20px;
+    }
+
+    .welcome-text {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .feature {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature span { font-size: 16px; }
+
+    /* ── Question ── */
+    .question-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: clamp(18px, 4vw, 22px);
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 24px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition), transform 0.15s ease;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .option:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      transform: translateX(3px);
+    }
+
+    .option.selected {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    .option-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-body strong {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .option-body small {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 24px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity var(--transition), transform 0.15s ease, box-shadow var(--transition);
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #5a4bd1);
+      color: #fff;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+
+    .btn-primary:hover { opacity: 0.9; }
+
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-muted);
+      color: var(--text);
+    }
+
+    .btn-cta {
+      background: linear-gradient(135deg, var(--success), #00b5b0);
+      color: #0f1117;
+      box-shadow: 0 4px 20px rgba(0, 206, 201, 0.25);
+      margin-top: 8px;
+    }
+
+    .btn-cta:hover { opacity: 0.9; }
+
+    .nav-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .nav-row .btn { flex: 1; }
+    .nav-row .btn-secondary { margin-top: 0; flex: 0 0 auto; width: auto; padding: 15px 20px; }
+
+    /* ── Result ── */
+    .result-hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .result-icon-wrap {
+      width: 80px;
+      height: 80px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      margin: 0 auto 16px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(108, 92, 231, 0.3);
+    }
+
+    .result-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--success);
+      margin-bottom: 8px;
+    }
+
+    .result-title {
+      font-size: clamp(22px, 5vw, 26px);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .result-subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .result-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+
+    .result-block h3 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-light);
+      margin-bottom: 8px;
+    }
+
+    .result-block p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .combo-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .combo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(108, 92, 231, 0.3);
+      border-radius: 100px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-light);
+    }
+
+    .score-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .score-name {
+      width: 90px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+
+    .score-track {
+      flex: 1;
+      height: 5px;
+      background: var(--border);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .score-bar {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      transition: width 0.8s ease;
+    }
+
+    .score-val {
+      width: 28px;
+      text-align: right;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* ── Strategy modal ── */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .overlay.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.3s ease;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+      border-radius: 6px;
+      transition: color var(--transition);
+    }
+
+    .modal-close:hover { color: var(--text); }
+
+    .modal h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .modal .modal-sub {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .strategy-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .strategy-steps li {
+      display: flex;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(108, 92, 231, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-light);
+    }
+
+    .strategy-steps li strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    @media (max-width: 420px) {
+      .card { padding: 24px 18px; }
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="badge">Маркетинг-квиз</div>
+      <h1>Какой формат продвижения<br>вам подходит?</h1>
+      <p>8 вопросов — персональная рекомендация</p>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap" style="display:none">
+      <div class="progress-meta">
+        <span id="progressLabel">Вопрос 1 из 7</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <!-- Welcome -->
+      <div class="screen active" id="screenWelcome">
+        <div class="welcome-icon">🎯</div>
+        <p class="welcome-text">
+          Ответьте на вопросы о нише, бюджете, ресурсах, целях и формате работы —
+          и получите рекомендацию: Telegram, блог, Reels, воронка, реклама, бот или связку форматов.
+        </p>
+        <div class="features">
+          <div class="feature"><span>⚡</span> 2 минуты</div>
+          <div class="feature"><span>🎨</span> Персонально</div>
+          <div class="feature"><span>📊</span> С оценками</div>
+          <div class="feature"><span>🗺️</span> План действий</div>
+        </div>
+        <button class="btn btn-primary" id="btnStart">Начать квиз →</button>
+      </div>
+
+      <!-- Question -->
+      <div class="screen" id="screenQuestion">
+        <div class="question-label" id="qCategory"></div>
+        <div class="question-text" id="qText"></div>
+        <div class="options" id="qOptions"></div>
+        <div class="nav-row">
+          <button class="btn btn-secondary" id="btnBack">← Назад</button>
+          <button class="btn btn-primary" id="btnNext" disabled>Далее →</button>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="screen" id="screenResult">
+        <div class="result-hero">
+          <div class="result-icon-wrap" id="resultIcon">📱</div>
+          <div class="result-label">Ваш формат</div>
+          <div class="result-title" id="resultTitle"></div>
+          <div class="result-subtitle" id="resultSubtitle"></div>
+        </div>
+
+        <div class="result-block">
+          <h3>Почему именно это</h3>
+          <p id="resultWhy"></p>
+        </div>
+
+        <div class="result-block" id="comboBlock" style="display:none">
+          <h3>Рекомендуемая связка</h3>
+          <div class="combo-tags" id="comboTags"></div>
+        </div>
+
+        <div class="result-block">
+          <h3>Совпадение по форматам</h3>
+          <div class="score-bars" id="scoreBars"></div>
+        </div>
+
+        <button class="btn btn-cta" id="btnStrategy">Получить стратегию</button>
+        <button class="btn btn-secondary" id="btnRestart">Пройти заново</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Strategy Modal -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+      <h2 id="modalTitle">Ваша стратегия</h2>
+      <p class="modal-sub" id="modalSub"></p>
+      <ol class="strategy-steps" id="strategySteps"></ol>
+      <button class="btn btn-primary" id="modalDone">Понятно, начну!</button>
+    </div>
+  </div>
+
+  <script>
+    const FORMATS = {
+      telegram: { name: 'Telegram', icon: '✈️', color: '#29b6f6' },
+      blog:     { name: 'Блог',     icon: '📝', color: '#ab47bc' },
+      reels:    { name: 'Reels',    icon: '🎬', color: '#ef5350' },
+      funnel:   { name: 'Воронка',  icon: '🔻', color: '#ffa726' },
+      ads:      { name: 'Реклама',  icon: '📢', color: '#66bb6a' },
+      bot:      { name: 'Бот',      icon: '🤖', color: '#26c6da' },
+    };
+
+    const QUESTIONS = [
+      {
+        category: 'Ниша',
+        text: 'В какой сфере вы работаете?',
+        options: [
+          { icon: '💼', label: 'B2B / услуги для бизнеса', desc: 'Консалтинг, SaaS, агентство', scores: { telegram: 2, blog: 3, funnel: 2 } },
+          { icon: '🛍️', label: 'E-commerce / товары', desc: 'Магазин, маркетплейс, handmade', scores: { reels: 3, ads: 3, bot: 1 } },
+          { icon: '🎓', label: 'Образование / инфобизнес', desc: 'Курсы, коучинг, наставничество', scores: { funnel: 3, telegram: 2, reels: 2 } },
+          { icon: '💅', label: 'Личный бренд / эксперт', desc: 'Блогер, фрилансер, специалист', scores: { reels: 3, blog: 2, telegram: 2 } },
+        ],
+      },
+      {
+        category: 'Ниша',
+        text: 'Насколько визуален ваш продукт?',
+        options: [
+          { icon: '🖼️', label: 'Очень — красивые кадры продают', desc: 'Дизайн, мода, еда, интерьер', scores: { reels: 4, blog: 1 } },
+          { icon: '📊', label: 'Средне — нужны примеры и кейсы', desc: 'Услуги, IT, финансы', scores: { blog: 3, telegram: 2, funnel: 2 } },
+          { icon: '🔤', label: 'Мало — важен текст и экспертиза', desc: 'Юриспруденция, аналитика, B2B', scores: { blog: 4, telegram: 3, bot: 1 } },
+          { icon: '🎥', label: 'Видео — главный инструмент', desc: 'Фитнес, развлечения, обучение', scores: { reels: 4, funnel: 2 } },
+        ],
+      },
+      {
+        category: 'Бюджет',
+        text: 'Какой месячный бюджет на продвижение?',
+        options: [
+          { icon: '🆓', label: 'До 5 000 ₽ — только органика', desc: 'Время вместо денег', scores: { telegram: 3, blog: 3, reels: 2 } },
+          { icon: '💰', label: '5 000 – 30 000 ₽', desc: 'Точечные вложения', scores: { telegram: 2, reels: 2, ads: 2, funnel: 1 } },
+          { icon: '💎', label: '30 000 – 100 000 ₽', desc: 'Системное продвижение', scores: { ads: 3, funnel: 3, reels: 2 } },
+          { icon: '🚀', label: '100 000 ₽ и выше', desc: 'Масштаб и тесты', scores: { ads: 4, funnel: 3, bot: 2 } },
+        ],
+      },
+      {
+        category: 'Бюджет',
+        text: 'Готовы ли вы вкладываться в платный трафик?',
+        options: [
+          { icon: '❌', label: 'Нет, только бесплатные каналы', desc: 'Контент и сарафан', scores: { telegram: 3, blog: 3, reels: 3 } },
+          { icon: '🤔', label: 'Попробую с небольшим бюджетом', desc: 'Тест на 5–10 тыс.', scores: { ads: 2, reels: 2, funnel: 1 } },
+          { icon: '✅', label: 'Да, если будет окупаемость', desc: 'Готов считать ROI', scores: { ads: 4, funnel: 3, bot: 1 } },
+          { icon: '⚡', label: 'Да, нужен быстрый результат', desc: 'Скорость важнее экономии', scores: { ads: 4, funnel: 2, bot: 2 } },
+        ],
+      },
+      {
+        category: 'Ресурс',
+        text: 'Сколько времени можете уделять контенту в неделю?',
+        options: [
+          { icon: '⏱️', label: '1–3 часа', desc: 'Минимум, нужна автоматизация', scores: { bot: 3, ads: 2, telegram: 1 } },
+          { icon: '📅', label: '4–8 часов', desc: 'Регулярный, но не ежедневный', scores: { telegram: 3, blog: 2, reels: 1 } },
+          { icon: '🔥', label: '10–20 часов', desc: 'Активное ведение', scores: { reels: 3, blog: 3, telegram: 2 } },
+          { icon: '💪', label: '20+ часов — контент как работа', desc: 'Полная вовлечённость', scores: { reels: 4, blog: 3, funnel: 2 } },
+        ],
+      },
+      {
+        category: 'Ресурс',
+        text: 'Какие навыки у вас уже есть?',
+        options: [
+          { icon: '✍️', label: 'Пишу хорошо — тексты мой конёк', desc: 'Статьи, посты, рассылки', scores: { blog: 4, telegram: 3, funnel: 2 } },
+          { icon: '📸', label: 'Снимаю и монтирую видео', desc: 'Камера, свет, монтаж', scores: { reels: 4, telegram: 1 } },
+          { icon: '⚙️', label: 'Технически подкован', desc: 'Настройка, автоматизация, CRM', scores: { bot: 4, funnel: 3, ads: 2 } },
+          { icon: '🎤', label: 'Умею продавать и общаться', desc: 'Переговоры, вебинары, эфиры', scores: { funnel: 4, telegram: 3, reels: 2 } },
+        ],
+      },
+      {
+        category: 'Цель',
+        text: 'Какая главная цель продвижения сейчас?',
+        options: [
+          { icon: '👥', label: 'Набрать аудиторию с нуля', desc: 'Узнаваемость и подписчики', scores: { reels: 4, telegram: 3, blog: 2 } },
+          { icon: '💳', label: 'Получать заявки и продажи', desc: 'Конверсия в деньги', scores: { funnel: 4, ads: 3, bot: 2 } },
+          { icon: '🏆', label: 'Стать экспертом в нише', desc: 'Авторитет и доверие', scores: { blog: 4, telegram: 3, reels: 2 } },
+          { icon: '⚡', label: 'Быстро протестировать нишу', desc: 'Гипотезы и первые клиенты', scores: { ads: 3, reels: 3, bot: 2 } },
+        ],
+      },
+      {
+        category: 'Формат работы',
+        text: 'Как вы предпочитаете работать с клиентами?',
+        options: [
+          { icon: '💬', label: 'Живое общение в мессенджере', desc: 'Быстрые ответы, личный контакт', scores: { telegram: 4, bot: 2 } },
+          { icon: '📖', label: 'Длинный контент и воронка', desc: 'Статьи → лид-магнит → продажа', scores: { funnel: 4, blog: 3 } },
+          { icon: '🎞️', label: 'Короткие вирусные ролики', desc: 'Охваты и виральность', scores: { reels: 4, ads: 2 } },
+          { icon: '🤖', label: 'Автоматизация и самообслуживание', desc: 'Бот, квиз, авто-воронка', scores: { bot: 4, funnel: 3, ads: 1 } },
+        ],
+      },
+    ];
+
+    const STRATEGIES = {
+      telegram: {
+        subtitle: 'Канал для прогрева и прямого контакта с аудиторией',
+        why: 'Telegram идеален, когда важны личный контакт, оперативность и лояльное комьюнити. Вы можете делиться экспертизой, запускать эфиры и продавать без алгоритмической зависимости.',
+        steps: [
+          { title: 'Создайте канал + чат', text: 'Канал для контента, чат для обсуждений и вовлечения.' },
+          { title: 'Контент-план на 2 недели', text: '3–4 поста в неделю: кейсы, инсайты, закулисье, опросы.' },
+          { title: 'Лид-магнит', text: 'Бесплатный гайд или чек-лист за подписку через бота или форму.' },
+          { title: 'Кросс-промо', text: 'Обмен постами с каналами вашей ниши (от 500 подписчиков).' },
+          { title: 'Монетизация', text: 'Платная подписка, мини-курс или личные консультации через закреп.' },
+        ],
+      },
+      blog: {
+        subtitle: 'Долгосрочный актив для SEO и экспертного позиционирования',
+        why: 'Блог строит доверие и приводит органический трафик из поиска. Статьи работают годами, формируя вас как эксперта и снижая стоимость привлечения клиента.',
+        steps: [
+          { title: 'Выберите платформу', text: 'Telegraph, VC.ru, Habr, Tilda или собственный сайт на WordPress.' },
+          { title: '10 тем из болей ЦА', text: 'Составьте список вопросов, которые задают ваши клиенты.' },
+          { title: 'SEO-оптимизация', text: 'Ключевые слова в заголовках, мета-описания, внутренние ссылки.' },
+          { title: 'Репурпозинг', text: 'Каждую статью адаптируйте в пост, Reels и email-рассылку.' },
+          { title: 'Лид-форма', text: 'В конце каждой статьи — CTA на бесплатную консультацию или чек-лист.' },
+        ],
+      },
+      reels: {
+        subtitle: 'Короткое видео для охватов и быстрого роста аудитории',
+        why: 'Reels и Shorts дают максимальный органический охват. Алгоритмы продвигают короткое видео, а визуальный формат быстро формирует узнаваемость бренда.',
+        steps: [
+          { title: '3 рубрики', text: 'Обучение, закулисье, до/после — чередуйте форматы.' },
+          { title: 'Хук в первые 2 секунды', text: 'Начинайте с вопроса, цифры или провокации.' },
+          { title: 'Постинг 4–5 раз в неделю', text: 'Instagram Reels, YouTube Shorts, TikTok — кросс-постинг.' },
+          { title: 'CTA в описании', text: 'Ссылка на Telegram, лид-магнит или запись на консультацию.' },
+          { title: 'Аналитика', text: 'Отслеживайте удержание и повторяйте форматы с лучшими показателями.' },
+        ],
+      },
+      funnel: {
+        subtitle: 'Система от первого касания до покупки',
+        why: 'Воронка превращает хаотичное продвижение в предсказуемую машину продаж. Каждый этап ведёт клиента от знакомства к покупке с измеримой конверсией.',
+        steps: [
+          { title: 'Точка входа', text: 'Reels, реклама или блог → лид-магнит (PDF, вебинар, мини-курс).' },
+          { title: 'Прогрев', text: 'Email-цепочка или серия постов в Telegram за 5–7 дней.' },
+          { title: 'Трипваер', text: 'Недорогой продукт (490–1990 ₽) для первой покупки.' },
+          { title: 'Основной оффер', text: 'Курс, услуга или подписка — главный продукт воронки.' },
+          { title: 'Аналитика воронки', text: 'Считайте конверсию на каждом этапе и оптимизируйте слабые места.' },
+        ],
+      },
+      ads: {
+        subtitle: 'Платный трафик для быстрых и масштабируемых результатов',
+        why: 'Реклама даёт предсказуемый поток заявок, когда органика ещё не набрала обороты. С правильной настройкой и тестами можно быстро найти окупаемую связку.',
+        steps: [
+          { title: 'Определите ЦА', text: 'Возраст, интересы, боли — создайте 2–3 гипотезы аудиторий.' },
+          { title: 'Посадочная страница', text: 'Лендинг с одним чётким оффером и формой заявки.' },
+          { title: 'Тест креативов', text: '3–5 вариантов объявлений, бюджет 500 ₽/день на тест.' },
+          { title: 'Пиксель и аналитика', text: 'Настройте отслеживание конверсий (Яндекс.Метрика, VK Pixel).' },
+          { title: 'Масштабирование', text: 'Увеличивайте бюджет на связках с CPL ниже вашей маржи.' },
+        ],
+      },
+      bot: {
+        subtitle: 'Автоматизация лидогенерации и продаж 24/7',
+        why: 'Бот работает без выходных: квалифицирует лидов, выдаёт материалы, принимает оплату и освобождает ваше время для стратегических задач.',
+        steps: [
+          { title: 'Выберите платформу', text: 'BotHelp, Salebot, Senler или Telegram Bot API.' },
+          { title: 'Сценарий приветствия', text: 'Квиз из 3–5 вопросов для сегментации аудитории.' },
+          { title: 'Автоворонка', text: 'Цепочка сообщений: польза → кейс → оффер → дедлайн.' },
+          { title: 'Интеграция оплаты', text: 'Подключите ЮKassa или Robokassa для приёма платежей.' },
+          { title: 'Трафик на бота', text: 'Ссылка в Reels, реклама, QR-код на визитках и презентациях.' },
+        ],
+      },
+      combo: {
+        subtitle: 'Комбинированная стратегия под ваш профиль',
+        why: 'Ваши ответы показали сильные стороны в нескольких форматах. Связка инструментов даёт синергию: один канал привлекает, другой прогревает, третий продаёт.',
+        steps: [
+          { title: 'Определите роли', text: 'Один формат — охват, второй — прогрев, третий — продажа.' },
+          { title: 'Единая воронка', text: 'Все каналы ведут к одной цели: подписка, заявка или покупка.' },
+          { title: 'Контент-репурпозинг', text: 'Один материал → пост, Reels, статья, письмо в боте.' },
+          { title: 'Старт с главного', text: 'Начните с формата №1, подключайте остальные через 2–4 недели.' },
+          { title: 'Единая аналитика', text: 'UTM-метки на все ссылки, чтобы видеть, что работает.' },
+        ],
+      },
+    };
+
+    let currentQ = 0;
+    let answers = [];
+    let selectedOption = null;
+    let finalScores = {};
+    let resultKey = '';
+    let comboFormats = [];
+
+    const $ = id => document.getElementById(id);
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      $(id).classList.add('active');
+    }
+
+    function updateProgress() {
+      const total = QUESTIONS.length;
+      const pct = Math.round((currentQ / total) * 100);
+      $('progressLabel').textContent = `Вопрос ${currentQ + 1} из ${total}`;
+      $('progressPct').textContent = `${pct}%`;
+      $('progressFill').style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentQ];
+      $('qCategory').textContent = q.category;
+      $('qText').textContent = q.text;
+      selectedOption = answers[currentQ] ?? null;
+
+      const container = $('qOptions');
+      container.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option' + (selectedOption === i ? ' selected' : '');
+        btn.innerHTML = `
+          <span class="option-icon">${opt.icon}</span>
+          <span class="option-body">
+            <strong>${opt.label}</strong>
+            <small>${opt.desc}</small>
+          </span>`;
+        btn.addEventListener('click', () => selectOption(i));
+        container.appendChild(btn);
+      });
+
+      $('btnNext').disabled = selectedOption === null;
+      $('btnBack').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+      updateProgress();
+    }
+
+    function selectOption(i) {
+      selectedOption = i;
+      answers[currentQ] = i;
+      document.querySelectorAll('.option').forEach((el, idx) => {
+        el.classList.toggle('selected', idx === i);
+      });
+      $('btnNext').disabled = false;
+    }
+
+    function calcScores() {
+      const scores = { telegram: 0, blog: 0, reels: 0, funnel: 0, ads: 0, bot: 0 };
+      answers.forEach((ansIdx, qIdx) => {
+        const opt = QUESTIONS[qIdx].options[ansIdx];
+        Object.entries(opt.scores).forEach(([key, val]) => {
+          scores[key] = (scores[key] || 0) + val;
+        });
+      });
+      return scores;
+    }
+
+    function determineResult(scores) {
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const top = sorted[0][1];
+      const second = sorted[1][1];
+      const topFormats = sorted.filter(([, v]) => v >= top - 2 && v >= top * 0.75);
+
+      if (topFormats.length >= 3 || (top - second <= 2 && topFormats.length >= 2)) {
+        return { key: 'combo', formats: topFormats.map(([k]) => k) };
+      }
+      return { key: sorted[0][0], formats: [sorted[0][0]] };
+    }
+
+    function renderResult() {
+      finalScores = calcScores();
+      const result = determineResult(finalScores);
+      resultKey = result.key;
+      comboFormats = result.formats;
+
+      const isCombo = resultKey === 'combo';
+      const mainFormat = isCombo ? comboFormats[0] : resultKey;
+      const data = isCombo ? STRATEGIES.combo : STRATEGIES[mainFormat];
+      const fmt = FORMATS[mainFormat];
+
+      $('resultIcon').textContent = isCombo ? '🔗' : fmt.icon;
+      $('resultTitle').textContent = isCombo
+        ? 'Связка форматов'
+        : fmt.name;
+      $('resultSubtitle').textContent = data.subtitle;
+      $('resultWhy').textContent = data.why;
+
+      const comboBlock = $('comboBlock');
+      if (isCombo) {
+        comboBlock.style.display = 'block';
+        $('comboTags').innerHTML = comboFormats
+          .map(k => `<span class="combo-tag">${FORMATS[k].icon} ${FORMATS[k].name}</span>`)
+          .join('');
+      } else {
+        comboBlock.style.display = 'none';
+      }
+
+      const maxScore = Math.max(...Object.values(finalScores));
+      $('scoreBars').innerHTML = Object.entries(finalScores)
+        .sort((a, b) => b[1] - a[1])
+        .map(([key, val]) => {
+          const pct = maxScore > 0 ? Math.round((val / maxScore) * 100) : 0;
+          return `
+            <div class="score-row">
+              <span class="score-name">${FORMATS[key].icon} ${FORMATS[key].name}</span>
+              <div class="score-track"><div class="score-bar" style="width:${pct}%"></div></div>
+              <span class="score-val">${val}</span>
+            </div>`;
+        }).join('');
+
+      $('progressWrap').style.display = 'none';
+      showScreen('screenResult');
+    }
+
+    function showStrategy() {
+      const data = resultKey === 'combo' ? STRATEGIES.combo : STRATEGIES[resultKey];
+      const title = resultKey === 'combo'
+        ? 'Стратегия: связка форматов'
+        : `Стратегия: ${FORMATS[resultKey].name}`;
+
+      $('modalTitle').textContent = title;
+      $('modalSub').textContent = data.subtitle;
+
+      if (resultKey === 'combo') {
+        const names = comboFormats.map(k => FORMATS[k].name).join(' + ');
+        $('modalSub').textContent = `Связка: ${names}`;
+      }
+
+      $('strategySteps').innerHTML = data.steps.map((s, i) => `
+        <li>
+          <span class="step-num">${i + 1}</span>
+          <span><strong>${s.title}</strong>${s.text}</span>
+        </li>`).join('');
+
+      $('overlay').classList.add('open');
+    }
+
+    function restart() {
+      currentQ = 0;
+      answers = [];
+      selectedOption = null;
+      $('progressWrap').style.display = 'block';
+      $('progressFill').style.width = '0%';
+      showScreen('screenWelcome');
+    }
+
+    $('btnStart').addEventListener('click', () => {
+      $('progressWrap').style.display = 'block';
+      showScreen('screenQuestion');
+      renderQuestion();
+    });
+
+    $('btnNext').addEventListener('click', () => {
+      if (selectedOption === null) return;
+      if (currentQ < QUESTIONS.length - 1) {
+        currentQ++;
+        renderQuestion();
+      } else {
+        renderResult();
+      }
+    });
+
+    $('btnBack').addEventListener('click', () => {
+      if (currentQ > 0) {
+        currentQ--;
+        renderQuestion();
+      }
+    });
+
+    $('btnStrategy').addEventListener('click', showStrategy);
+    $('btnRestart').addEventListener('click', restart);
+    $('modalClose').addEventListener('click', () => $('overlay').classList.remove('open'));
+    $('modalDone').addEventListener('click', () => $('overlay').classList.remove('open'));
+    $('overlay').addEventListener('click', e => {
+      if (e.target === $('overlay')) $('overlay').classList.remove('open');
+    });
+  </script>
+</body>
+</html>
